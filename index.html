@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kampfjet Informationszentrum - Komplette Übersicht</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1929 0%, #1a2942 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #1e3a5f 0%, #2d5a8c 100%);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn:hover {
+            background: rgba(100,181,246,0.3);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: #64b5f6;
+            border-color: #64b5f6;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .generation-section {
+            margin-bottom: 3rem;
+        }
+
+        .generation-header {
+            background: rgba(100,181,246,0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #64b5f6;
+        }
+
+        .generation-header h2 {
+            color: #64b5f6;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .generation-header p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .jet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .jet-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .jet-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #64b5f6, #42a5f5);
+        }
+
+        .jet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            border-color: #64b5f6;
+        }
+
+        .jet-card h3 {
+            color: #64b5f6;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .jet-card .country {
+            color: #ffa726;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .jet-card .nickname {
+            color: #81c784;
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .jet-specs {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .jet-specs div {
+            margin-bottom: 0.6rem;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .jet-specs strong {
+            color: #90caf9;
+        }
+
+        .chat-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-top: 2rem;
+        }
+
+        .chat-header {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(100,181,246,0.3);
+        }
+
+        .chat-header h2 {
+            color: #64b5f6;
+            margin-bottom: 0.5rem;
+        }
+
+        .chat-box {
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            padding: 1.5rem;
+            height: 500px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            line-height: 1.6;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            background: rgba(100,181,246,0.2);
+            border-left: 3px solid #64b5f6;
+        }
+
+        .ai-message {
+            background: rgba(76,175,80,0.2);
+            border-left: 3px solid #4caf50;
+        }
+
+        .message-header {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 1rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .input-area input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .input-area button {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #64b5f6 0%, #42a5f5 100%);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .input-area button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(100,181,246,0.4);
+        }
+
+        .input-area button:active {
+            transform: translateY(0);
+        }
+
+        .input-area button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: inline-block;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(100,181,246,0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(100,181,246,0.3);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: #64b5f6;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .jet-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                gap: 0.5rem;
+            }
+
+            .tab-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>✈️ Kampfjet Informationszentrum</h1>
+        <p>Komplette Übersicht aller modernen und historischen Kampfflugzeuge</p>
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showSection('all')">Alle Jets</button>
+            <button class="tab-btn" onclick="showSection('gen5')">5. Generation</button>
+            <button class="tab-btn" onclick="showSection('gen4')">4. Generation</button>
+            <button class="tab-btn" onclick="showSection('classic')">Klassiker</button>
+            <button class="tab-btn" onclick="showSection('chat')">KI-Chat</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Alle Jets Sektion -->
+        <div id="all" class="section active">
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <h3>30+</h3>
+                    <p>Kampfjet-Modelle</p>
+                </div>
+                <div class="stat-card">
+                    <h3>15+</h3>
+                    <p>Länder</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Mach 3+</h3>
+                    <p>Höchstgeschwindigkeit</p>
+                </div>
+                <div class="stat-card">
+                    <h3>70+</h3>
+                    <p>Jahre Geschichte</p>
+                </div>
+            </div>
+
+            <!-- 5. Generation -->
+            <div class="generation-section">
+                <div class="generation-header">
+                    <h2>🚀 5. Generation - Stealth & High-Tech</h2>
+                    <p>Die modernsten Kampfjets mit Stealth-Technologie, fortschrittlicher Avionik und Netzwerkfähigkeiten</p>
+                </div>
+                <div class="jet-grid">
+                    <div class="jet-card">
+                        <h3>F-22 Raptor</h3>
+                        <div class="country">🇺🇸 USA</div>
+                        <div class="nickname">"Air Dominance Fighter"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Luftüberlegenheitsjäger</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.25 (2.410 km/h)</div>
+                            <div><strong>Reichweite:</strong> 2.960 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 19.812 m</div>
+                            <div><strong>Erstflug:</strong> 1997</div>
+                            <div><strong>Hersteller:</strong> Lockheed Martin</div>
+                            <div><strong>Triebwerk:</strong> 2× Pratt & Whitney F119</div>
+                            <div><strong>Schub:</strong> 2× 156 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> 1× M61A2 20mm, AIM-120, AIM-9, JDAM</div>
+                            <div><strong>Besonderheit:</strong> Supercruise, Thrust Vectoring, ultimative Stealth</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>F-35 Lightning II</h3>
+                        <div class="country">🇺🇸 USA / International</div>
+                        <div class="nickname">"Joint Strike Fighter"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 1.6 (1.960 km/h)</div>
+                            <div><strong>Reichweite:</strong> 2.220 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 15.240 m</div>
+                            <div><strong>Erstflug:</strong> 2006</div>
+                            <div><strong>Hersteller:</strong> Lockheed Martin</div>
+                            <div><strong>Varianten:</strong> F-35A (CTOL), F-35B (STOVL), F-35C (Träger)</div>
+                            <div><strong>Triebwerk:</strong> Pratt & Whitney F135</div>
+                            <div><strong>Schub:</strong> 191 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> GAU-22/A 25mm, AIM-120, AIM-9X, Paveway, JDAM</div>
+                            <div><strong>Besonderheit:</strong> Modernste Sensorfusion, 3 Varianten, VTOL-Fähigkeit (B-Variante)</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>Su-57 Felon</h3>
+                        <div class="country">🇷🇺 Russland</div>
+                        <div class="nickname">"PAK FA"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.0 (2.450 km/h)</div>
+                            <div><strong>Reichweite:</strong> 3.500 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 20.000 m</div>
+                            <div><strong>Erstflug:</strong> 2010</div>
+                            <div><strong>Hersteller:</strong> Suchoi</div>
+                            <div><strong>Triebwerk:</strong> 2× Saturn AL-41F1</div>
+                            <div><strong>Schub:</strong> 2× 147 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> GSh-301 30mm, R-77, R-73, Kh-59MK2</div>
+                            <div><strong>Besonderheit:</strong> Supermanövrierbarkeit, fortgeschrittenes Radar</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>J-20 Mighty Dragon</h3>
+                        <div class="country">🇨🇳 China</div>
+                        <div class="nickname">"威龙 (Wēilóng)"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Luftüberlegenheitsjäger</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.0 (2.100 km/h)</div>
+                            <div><strong>Reichweite:</strong> 2.700 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 20.000 m</div>
+                            <div><strong>Erstflug:</strong> 2011</div>
+                            <div><strong>Hersteller:</strong> Chengdu Aircraft Industry Group</div>
+                            <div><strong>Triebwerk:</strong> 2× WS-10C oder WS-15</div>
+                            <div><strong>Bewaffnung:</strong> PL-15, PL-10, YJ-83K</div>
+                            <div><strong>Besonderheit:</strong> Chinas erster Stealth-Jet, Canard-Design</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>KF-21 Boramae</h3>
+                        <div class="country">🇰🇷 Südkorea</div>
+                        <div class="nickname">"Fighting Hawk"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 1.8 (1.950 km/h)</div>
+                            <div><strong>Reichweite:</strong> 2.900 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 16.800 m</div>
+                            <div><strong>Erstflug:</strong> 2022</div>
+                            <div><strong>Hersteller:</strong> Korea Aerospace Industries</div>
+                            <div><strong>Triebwerk:</strong> 2× General Electric F414</div>
+                            <div><strong>Bewaffnung:</strong> Meteor, IRIS-T, SPEAR 3</div>
+                            <div><strong>Besonderheit:</strong> 4.5 Generation mit Stealth-Elementen</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4.5 Generation -->
+            <div class="generation-section">
+                <div class="generation-header">
+                    <h2>⚡ 4.5 Generation - Moderne Mehrzweckkämpfer</h2>
+                    <p>Hochentwickelte Jets mit AESA-Radar, modernen Waffensystemen und ausgezeichneter Agilität</p>
+                </div>
+                <div class="jet-grid">
+                    <div class="jet-card">
+                        <h3>Eurofighter Typhoon</h3>
+                        <div class="country">🇪🇺 Deutschland, UK, Italien, Spanien</div>
+                        <div class="nickname">"Europe's Guardian"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.0 (2.495 km/h)</div>
+                            <div><strong>Reichweite:</strong> 2.900 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 19.812 m</div>
+                            <div><strong>Erstflug:</strong> 1994</div>
+                            <div><strong>Hersteller:</strong> Eurofighter GmbH (Konsortium)</div>
+                            <div><strong>Triebwerk:</strong> 2× Eurojet EJ200</div>
+                            <div><strong>Schub:</strong> 2× 90 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> Mauser BK-27 27mm, Meteor, IRIS-T, Paveway IV</div>
+                            <div><strong>Besonderheit:</strong> Canard-Delta-Konfiguration, hervorragende Manövrierbarkeit</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>Dassault Rafale</h3>
+                        <div class="country">🇫🇷 Frankreich</div>
+                        <div class="nickname">"Omnirole Fighter"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 1.8 (1.912 km/h)</div>
+                            <div><strong>Reichweite:</strong> 3.700 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 15.240 m</div>
+                            <div><strong>Erstflug:</strong> 1986</div>
+                            <div><strong>Hersteller:</strong> Dassault Aviation</div>
+                            <div><strong>Triebwerk:</strong> 2× Snecma M88</div>
+                            <div><strong>Schub:</strong> 2× 75 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> GIAT 30mm, Meteor, MICA, SCALP, ASMP-A (nuklear)</div>
+                            <div><strong>Besonderheit:</strong> Nuklearwaffenfähig, trägergestützte Version</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>F/A-18E/F Super Hornet</h3>
+                        <div class="country">🇺🇸 USA</div>
+                        <div class="nickname">"Rhino"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Trägergestützter Mehrzweckkämpfer</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 1.8 (1.915 km/h)</div>
+                            <div><strong>Reichweite:</strong> 2.346 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 15.240 m</div>
+                            <div><strong>Erstflug:</strong> 1995</div>
+                            <div><strong>Hersteller:</strong> Boeing</div>
+                            <div><strong>Triebwerk:</strong> 2× General Electric F414</div>
+                            <div><strong>Schub:</strong> 2× 98 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> M61A2 20mm, AIM-120, AIM-9X, Harpoon, JDAM</div>
+                            <div><strong>Besonderheit:</strong> Rückgrat der US Navy, konforme Tankvariante</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>Su-35 Flanker-E</h3>
+                        <div class="country">🇷🇺 Russland</div>
+                        <div class="nickname">"Super Flanker"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Luftüberlegenheitsjäger</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.25 (2.390 km/h)</div>
+                            <div><strong>Reichweite:</strong> 3.600 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 18.000 m</div>
+                            <div><strong>Erstflug:</strong> 2008</div>
+                            <div><strong>Hersteller:</strong> Suchoi</div>
+                            <div><strong>Triebwerk:</strong> 2× Saturn AL-41F1S</div>
+                            <div><strong>Schub:</strong> 2× 142 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> GSh-301 30mm, R-77, R-73, Kh-31, Kh-59</div>
+                            <div><strong>Besonderheit:</strong> Thrust Vectoring, 12 Hardpoints</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>Saab JAS 39 Gripen</h3>
+                        <div class="country">🇸🇪 Schweden</div>
+                        <div class="nickname">"Griffin"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Leichter Mehrzweckkämpfer</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.0 (2.470 km/h)</div>
+                            <div><strong>Reichweite:</strong> 3.200 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 15.240 m</div>
+                            <div><strong>Erstflug:</strong> 1988 (JAS 39A), 2008 (JAS 39E)</div>
+                            <div><strong>Hersteller:</strong> Saab AB</div>
+                            <div><strong>Triebwerk:</strong> Volvo RM12 (39C) / GE F414G (39E)</div>
+                            <div><strong>Schub:</strong> 80.5 kN / 98 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> Mauser BK-27 27mm, Meteor, IRIS-T, RBS 15</div>
+                            <div><strong>Besonderheit:</strong> Kurzstartfähig, sehr wirtschaftlich</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>F-15EX Eagle II</h3>
+                        <div class="country">🇺🇸 USA</div>
+                        <div class="nickname">"Advanced Eagle"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.5 (2.655 km/h)</div>
+                            <div><strong>Reichweite:</strong> 4.445 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 20.000 m</div>
+                            <div><strong>Erstflug:</strong> 2021</div>
+                            <div><strong>Hersteller:</strong> Boeing</div>
+                            <div><strong>Triebwerk:</strong> 2× General Electric F110-GE-129</div>
+                            <div><strong>Schub:</strong> 2× 129 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> M61A1 20mm, AIM-120D, AIM-9X, Hyperschallwaffen</div>
+                            <div><strong>Besonderheit:</strong> Modernisierte F-15, 12 Hardpoints, AESA-Radar</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>Su-30MKI Flanker-H</h3>
+                        <div class="country">🇮🇳 Indien / 🇷🇺 Russland</div>
+                        <div class="nickname">"Flanker Multi-Role"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.0 (2.120 km/h)</div>
+                            <div><strong>Reichweite:</strong> 3.000 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 17.300 m</div>
+                            <div><strong>Erstflug:</strong> 1997</div>
+                            <div><strong>Hersteller:</strong> Suchoi / HAL</div>
+                            <div><strong>Triebwerk:</strong> 2× Saturn AL-31FP</div>
+                            <div><strong>Schub:</strong> 2× 123 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> GSh-301 30mm, R-77, R-73, BrahMos</div>
+                            <div><strong>Besonderheit:</strong> Thrust Vectoring, Canards, BrahMos-fähig</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>J-10 Vigorous Dragon</h3>
+                        <div class="country">🇨🇳 China</div>
+                        <div class="nickname">"猛龙 (Měnglóng)"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 1.8 (1.960 km/h)</div>
+                            <div><strong>Reichweite:</strong> 1.850 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 18.000 m</div>
+                            <div><strong>Erstflug:</strong> 1998</div>
+                            <div><strong>Hersteller:</strong> Chengdu Aircraft Industry Group</div>
+                            <div><strong>Triebwerk:</strong> Shenyang WS-10 Taihang</div>
+                            <div><strong>Schub:</strong> 132 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> GSh-23 23mm, PL-12, PL-8, YJ-91</div>
+                            <div><strong>Besonderheit:</strong> Delta-Canard-Konfiguration, chinesische Eigenentwicklung</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Generation -->
+            <div class="generation-section">
+                <div class="generation-header">
+                    <h2>💪 4. Generation - Bewährte Arbeitspferde</h2>
+                    <p>Zuverlässige, kampferprobte Jets, die weltweit im Einsatz sind</p>
+                </div>
+                <div class="jet-grid">
+                    <div class="jet-card">
+                        <h3>F-16 Fighting Falcon</h3>
+                        <div class="country">🇺🇸 USA</div>
+                        <div class="nickname">"Viper"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Leichter Mehrzweckkämpfer</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.0 (2.120 km/h)</div>
+                            <div><strong>Reichweite:</strong> 4.220 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 15.240 m</div>
+                            <div><strong>Erstflug:</strong> 1974</div>
+                            <div><strong>Hersteller:</strong> General Dynamics / Lockheed Martin</div>
+                            <div><strong>Triebwerk:</strong> Pratt & Whitney F100 oder GE F110</div>
+                            <div><strong>Schub:</strong> 129 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> M61A1 20mm, AIM-120, AIM-9, AGM-65</div>
+                            <div><strong>Besonderheit:</strong> Meistproduzierter westlicher Jet, über 4.600 gebaut</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>F-15 Eagle</h3>
+                        <div class="country">🇺🇸 USA</div>
+                        <div class="nickname">"King of the Skies"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Luftüberlegenheitsjäger</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.5 (2.655 km/h)</div>
+                            <div><strong>Reichweite:</strong> 4.630 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 19.200 m</div>
+                            <div><strong>Erstflug:</strong> 1972</div>
+                            <div><strong>Hersteller:</strong> McDonnell Douglas / Boeing</div>
+                            <div><strong>Triebwerk:</strong> 2× Pratt & Whitney F100</div>
+                            <div><strong>Schub:</strong> 2× 129 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> M61A1 20mm, AIM-120, AIM-9, AIM-7</div>
+                            <div><strong>Besonderheit:</strong> 104:0 Luftkampfbilanz, ungeschlagen</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>Su-27 Flanker</h3>
+                        <div class="country">🇷🇺 Russland / Sowjetunion</div>
+                        <div class="nickname">"Air Superiority Legend"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Luftüberlegenheitsjäger</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.35 (2.500 km/h)</div>
+                            <div><strong>Reichweite:</strong> 3.530 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 19.000 m</div>
+                            <div><strong>Erstflug:</strong> 1977</div>
+                            <div><strong>Hersteller:</strong> Suchoi</div>
+                            <div><strong>Triebwerk:</strong> 2× Saturn AL-31F</div>
+                            <div><strong>Schub:</strong> 2× 123 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> GSh-301 30mm, R-27, R-73, R-77</div>
+                            <div><strong>Besonderheit:</strong> Cobra-Manöver, große Reichweite</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>MiG-29 Fulcrum</h3>
+                        <div class="country">🇷🇺 Russland / Sowjetunion</div>
+                        <div class="nickname">"Lightweight Legend"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Luftüberlegenheitsjäger</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.3 (2.445 km/h)</div>
+                            <div><strong>Reichweite:</strong> 1.430 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 18.013 m</div>
+                            <div><strong>Erstflug:</strong> 1977</div>
+                            <div><strong>Hersteller:</strong> Mikojan-Gurewitsch</div>
+                            <div><strong>Triebwerk:</strong> 2× Klimow RD-33</div>
+                            <div><strong>Schub:</strong> 2× 81.4 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> GSh-301 30mm, R-27, R-73, R-60</div>
+                            <div><strong>Besonderheit:</strong> Ausgezeichnetes Wendevermögen, robustes Design</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>F/A-18 Hornet</h3>
+                        <div class="country">🇺🇸 USA</div>
+                        <div class="nickname">"Workhorse"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Trägergestützter Mehrzweckkämpfer</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 1.8 (1.915 km/h)</div>
+                            <div><strong>Reichweite:</strong> 2.346 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 15.240 m</div>
+                            <div><strong>Erstflug:</strong> 1978</div>
+                            <div><strong>Hersteller:</strong> McDonnell Douglas / Boeing</div>
+                            <div><strong>Triebwerk:</strong> 2× General Electric F404</div>
+                            <div><strong>Schub:</strong> 2× 78.7 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> M61A1 20mm, AIM-120, AIM-9, AGM-65</div>
+                            <div><strong>Besonderheit:</strong> Blue Angels Showjet, vielseitig einsetzbar</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>Mirage 2000</h3>
+                        <div class="country">🇫🇷 Frankreich</div>
+                        <div class="nickname">"Delta Interceptor"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.2 (2.338 km/h)</div>
+                            <div><strong>Reichweite:</strong> 1.550 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 17.060 m</div>
+                            <div><strong>Erstflug:</strong> 1978</div>
+                            <div><strong>Hersteller:</strong> Dassault Aviation</div>
+                            <div><strong>Triebwerk:</strong> SNECMA M53</div>
+                            <div><strong>Schub:</strong> 95 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> DEFA 554 30mm, Magic 2, MICA, SCALP</div>
+                            <div><strong>Besonderheit:</strong> Delta-Flügel, nuklearfähig</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>JF-17 Thunder</h3>
+                        <div class="country">🇵🇰 Pakistan / 🇨🇳 China</div>
+                        <div class="nickname">"Pride of Pakistan"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Leichter Mehrzweckkämpfer</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 1.6 (1.960 km/h)</div>
+                            <div><strong>Reichweite:</strong> 1.352 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 16.920 m</div>
+                            <div><strong>Erstflug:</strong> 2003</div>
+                            <div><strong>Hersteller:</strong> CAC / PAC</div>
+                            <div><strong>Triebwerk:</strong> Guizhou WS-13 oder RD-93</div>
+                            <div><strong>Schub:</strong> 84.5 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> GSh-23-2 23mm, PL-5, SD-10, C-802</div>
+                            <div><strong>Besonderheit:</strong> Kostengünstig, Exporterfolg</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>Chengdu J-7</h3>
+                        <div class="country">🇨🇳 China</div>
+                        <div class="nickname">"Chinese Fishbed"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Leichter Abfangjäger</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.0 (2.175 km/h)</div>
+                            <div><strong>Reichweite:</strong> 1.480 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 17.500 m</div>
+                            <div><strong>Erstflug:</strong> 1966</div>
+                            <div><strong>Hersteller:</strong> Chengdu Aircraft Corporation</div>
+                            <div><strong>Triebwerk:</strong> Liyang WP-13F</div>
+                            <div><strong>Schub:</strong> 66.7 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> Type 30-1 30mm, PL-2, PL-5, PL-7</div>
+                            <div><strong>Besonderheit:</strong> MiG-21-Lizenzproduktion, über 2.400 gebaut</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Klassiker -->
+            <div class="generation-section">
+                <div class="generation-header">
+                    <h2>🏆 Klassiker - Legenden der Luftfahrt</h2>
+                    <p>Historische Kampfjets, die Geschichte geschrieben haben</p>
+                </div>
+                <div class="jet-grid">
+                    <div class="jet-card">
+                        <h3>MiG-21 Fishbed</h3>
+                        <div class="country">🇷🇺 Sowjetunion</div>
+                        <div class="nickname">"Balalaika"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Abfangjäger</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.05 (2.175 km/h)</div>
+                            <div><strong>Reichweite:</strong> 1.580 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 17.500 m</div>
+                            <div><strong>Erstflug:</strong> 1955</div>
+                            <div><strong>Hersteller:</strong> Mikojan-Gurewitsch</div>
+                            <div><strong>Triebwerk:</strong> Tumansky R-25</div>
+                            <div><strong>Schub:</strong> 69.6 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> GSh-23 23mm, R-3S, R-60</div>
+                            <div><strong>Besonderheit:</strong> Meistgebauter Überschall-Jet (>11.000), Kriegserprobt</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>F-4 Phantom II</h3>
+                        <div class="country">🇺🇸 USA</div>
+                        <div class="nickname">"Double Ugly", "Rhino"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.23 (2.370 km/h)</div>
+                            <div><strong>Reichweite:</strong> 2.817 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 18.975 m</div>
+                            <div><strong>Erstflug:</strong> 1958</div>
+                            <div><strong>Hersteller:</strong> McDonnell Douglas</div>
+                            <div><strong>Triebwerk:</strong> 2× General Electric J79</div>
+                            <div><strong>Schub:</strong> 2× 79.4 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> M61A1 20mm, AIM-7, AIM-9, Bomben</div>
+                            <div><strong>Besonderheit:</strong> 5.195 gebaut, Vietnam-Legende</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>F-14 Tomcat</h3>
+                        <div class="country">🇺🇸 USA</div>
+                        <div class="nickname">"Top Gun Star"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Trägergestützter Abfangjäger</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.34 (2.485 km/h)</div>
+                            <div><strong>Reichweite:</strong> 2.960 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 15.200 m</div>
+                            <div><strong>Erstflug:</strong> 1970</div>
+                            <div><strong>Hersteller:</strong> Grumman</div>
+                            <div><strong>Triebwerk:</strong> 2× Pratt & Whitney TF30 (später F110)</div>
+                            <div><strong>Schub:</strong> 2× 111 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> M61A1 20mm, AIM-54 Phoenix, AIM-7, AIM-9</div>
+                            <div><strong>Besonderheit:</strong> Variable Schwenkflügel, Phoenix-Langstreckenrakete</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>MiG-25 Foxbat</h3>
+                        <div class="country">🇷🇺 Sowjetunion</div>
+                        <div class="nickname">"Speed King"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Hochgeschwindigkeits-Abfangjäger</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 3.2 (3.470 km/h)</div>
+                            <div><strong>Reichweite:</strong> 1.730 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 20.700 m (Rekord: 37.650 m)</div>
+                            <div><strong>Erstflug:</strong> 1964</div>
+                            <div><strong>Hersteller:</strong> Mikojan-Gurewitsch</div>
+                            <div><strong>Triebwerk:</strong> 2× Tumansky R-15B-300</div>
+                            <div><strong>Schub:</strong> 2× 100 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> R-40, R-60 Raketen</div>
+                            <div><strong>Besonderheit:</strong> Mach 3-Fähigkeit, Titan-Konstruktion</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>SR-71 Blackbird</h3>
+                        <div class="country">🇺🇸 USA</div>
+                        <div class="nickname">"Habu", "Sled"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Strategisches Aufklärungsflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 3.3+ (3.540+ km/h)</div>
+                            <div><strong>Reichweite:</strong> 5.400 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 25.900 m</div>
+                            <div><strong>Erstflug:</strong> 1964</div>
+                            <div><strong>Hersteller:</strong> Lockheed Skunk Works</div>
+                            <div><strong>Triebwerk:</strong> 2× Pratt & Whitney J58</div>
+                            <div><strong>Schub:</strong> 2× 151 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> Keine (Aufklärer)</div>
+                            <div><strong>Besonderheit:</strong> Schnellstes bemanntes Jet-Flugzeug, nie abgeschossen</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>F-104 Starfighter</h3>
+                        <div class="country">🇺🇸 USA</div>
+                        <div class="nickname">"Missile with a Man", "Witwenmacher"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Abfangjäger</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.0 (2.137 km/h)</div>
+                            <div><strong>Reichweite:</strong> 2.623 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 15.240 m</div>
+                            <div><strong>Erstflug:</strong> 1954</div>
+                            <div><strong>Hersteller:</strong> Lockheed</div>
+                            <div><strong>Triebwerk:</strong> General Electric J79</div>
+                            <div><strong>Schub:</strong> 79.6 kN mit Nachbrenner</div>
+                            <div><strong>Bewaffnung:</strong> M61A1 20mm, AIM-9 Sidewinder</div>
+                            <div><strong>Besonderheit:</strong> Rekordhalter Steigrate, kontroverse Unfallrate</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>A-10 Thunderbolt II</h3>
+                        <div class="country">🇺🇸 USA</div>
+                        <div class="nickname">"Warthog", "Tankbuster"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Erdkampfflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> 706 km/h</div>
+                            <div><strong>Reichweite:</strong> 1.287 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 13.700 m</div>
+                            <div><strong>Erstflug:</strong> 1972</div>
+                            <div><strong>Hersteller:</strong> Fairchild Republic</div>
+                            <div><strong>Triebwerk:</strong> 2× General Electric TF34</div>
+                            <div><strong>Schub:</strong> 2× 40.3 kN</div>
+                            <div><strong>Bewaffnung:</strong> GAU-8/A Avenger 30mm, AGM-65, Mk 82</div>
+                            <div><strong>Besonderheit:</strong> Größte Bordkanone, gepanzert, nahe Luftunterstützung</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>Hawker Hunter</h3>
+                        <div class="country">🇬🇧 Großbritannien</div>
+                        <div class="nickname">"Elegant Killer"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Jagdflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> 1.150 km/h</div>
+                            <div><strong>Reichweite:</strong> 2.965 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 15.545 m</div>
+                            <div><strong>Erstflug:</strong> 1951</div>
+                            <div><strong>Hersteller:</strong> Hawker Aircraft</div>
+                            <div><strong>Triebwerk:</strong> Rolls-Royce Avon</div>
+                            <div><strong>Schub:</strong> 45 kN</div>
+                            <div><strong>Bewaffnung:</strong> 4× Aden 30mm, Raketen, Bomben</div>
+                            <div><strong>Besonderheit:</strong> Britischer Exportschlager, schönes Design</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>F-86 Sabre</h3>
+                        <div class="country">🇺🇸 USA</div>
+                        <div class="nickname">"Korea War Hero"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Jagdflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> 1.106 km/h</div>
+                            <div><strong>Reichweite:</strong> 1.525 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 14.630 m</div>
+                            <div><strong>Erstflug:</strong> 1947</div>
+                            <div><strong>Hersteller:</strong> North American Aviation</div>
+                            <div><strong>Triebwerk:</strong> General Electric J47</div>
+                            <div><strong>Schub:</strong> 26.5 kN</div>
+                            <div><strong>Bewaffnung:</strong> 6× .50 cal M3, Raketen</div>
+                            <div><strong>Besonderheit:</strong> 10:1 Abschussrate gegen MiG-15 in Korea</div>
+                        </div>
+                    </div>
+
+                    <div class="jet-card">
+                        <h3>MiG-15</h3>
+                        <div class="country">🇷🇺 Sowjetunion</div>
+                        <div class="nickname">"Fagot"</div>
+                        <div class="jet-specs">
+                            <div><strong>Typ:</strong> Jagdflugzeug</div>
+                            <div><strong>Höchstgeschwindigkeit:</strong> 1.076 km/h</div>
+                            <div><strong>Reichweite:</strong> 1.424 km</div>
+                            <div><strong>Dienstgipfelhöhe:</strong> 15.500 m</div>
+                            <div><strong>Erstflug:</strong> 1947</div>
+                            <div><strong>Hersteller:</strong> Mikojan-Gurewitsch</div>
+                            <div><strong>Triebwerk:</strong> Klimow WK-1</div>
+                            <div><strong>Schub:</strong> 26.5 kN</div>
+                            <div><strong>Bewaffnung:</strong> 1× 37mm N-37, 2× 23mm NR-23</div>
+                            <div><strong>Besonderheit:</strong> Über 12.000 gebaut, Korea-Krieg-Ikone</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Generation Sektion -->
+        <div id="gen5" class="section">
+            <div class="generation-header">
+                <h2>🚀 5. Generation - Die Spitze der Technologie</h2>
+                <p>Stealth-Kampfjets mit fortschrittlichster Technologie, Sensorfusion und Netzwerkfähigkeiten</p>
+            </div>
+            <div class="jet-grid">
+                <!-- Gleicher Inhalt wie oben für Gen 5 -->
+                <div class="jet-card">
+                    <h3>F-22 Raptor</h3>
+                    <div class="country">🇺🇸 USA</div>
+                    <div class="nickname">"Air Dominance Fighter"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Luftüberlegenheitsjäger</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.25 (2.410 km/h)</div>
+                        <div><strong>Reichweite:</strong> 2.960 km</div>
+                        <div><strong>Dienstgipfelhöhe:</strong> 19.812 m</div>
+                        <div><strong>Erstflug:</strong> 1997</div>
+                        <div><strong>Hersteller:</strong> Lockheed Martin</div>
+                        <div><strong>Triebwerk:</strong> 2× Pratt & Whitney F119</div>
+                        <div><strong>Schub:</strong> 2× 156 kN mit Nachbrenner</div>
+                        <div><strong>Bewaffnung:</strong> 1× M61A2 20mm, AIM-120, AIM-9, JDAM</div>
+                        <div><strong>Besonderheit:</strong> Supercruise, Thrust Vectoring, ultimative Stealth</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>F-35 Lightning II</h3>
+                    <div class="country">🇺🇸 USA / International</div>
+                    <div class="nickname">"Joint Strike Fighter"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 1.6 (1.960 km/h)</div>
+                        <div><strong>Reichweite:</strong> 2.220 km</div>
+                        <div><strong>Dienstgipfelhöhe:</strong> 15.240 m</div>
+                        <div><strong>Erstflug:</strong> 2006</div>
+                        <div><strong>Hersteller:</strong> Lockheed Martin</div>
+                        <div><strong>Varianten:</strong> F-35A (CTOL), F-35B (STOVL), F-35C (Träger)</div>
+                        <div><strong>Triebwerk:</strong> Pratt & Whitney F135</div>
+                        <div><strong>Schub:</strong> 191 kN mit Nachbrenner</div>
+                        <div><strong>Bewaffnung:</strong> GAU-22/A 25mm, AIM-120, AIM-9X, Paveway, JDAM</div>
+                        <div><strong>Besonderheit:</strong> Modernste Sensorfusion, 3 Varianten, VTOL-Fähigkeit (B-Variante)</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>Su-57 Felon</h3>
+                    <div class="country">🇷🇺 Russland</div>
+                    <div class="nickname">"PAK FA"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.0 (2.450 km/h)</div>
+                        <div><strong>Reichweite:</strong> 3.500 km</div>
+                        <div><strong>Dienstgipfelhöhe:</strong> 20.000 m</div>
+                        <div><strong>Erstflug:</strong> 2010</div>
+                        <div><strong>Hersteller:</strong> Suchoi</div>
+                        <div><strong>Triebwerk:</strong> 2× Saturn AL-41F1</div>
+                        <div><strong>Schub:</strong> 2× 147 kN mit Nachbrenner</div>
+                        <div><strong>Bewaffnung:</strong> GSh-301 30mm, R-77, R-73, Kh-59MK2</div>
+                        <div><strong>Besonderheit:</strong> Supermanövrierbarkeit, fortgeschrittenes Radar</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>J-20 Mighty Dragon</h3>
+                    <div class="country">🇨🇳 China</div>
+                    <div class="nickname">"威龙 (Wēilóng)"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Luftüberlegenheitsjäger</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.0 (2.100 km/h)</div>
+                        <div><strong>Reichweite:</strong> 2.700 km</div>
+                        <div><strong>Dienstgipfelhöhe:</strong> 20.000 m</div>
+                        <div><strong>Erstflug:</strong> 2011</div>
+                        <div><strong>Hersteller:</strong> Chengdu Aircraft Industry Group</div>
+                        <div><strong>Triebwerk:</strong> 2× WS-10C oder WS-15</div>
+                        <div><strong>Bewaffnung:</strong> PL-15, PL-10, YJ-83K</div>
+                        <div><strong>Besonderheit:</strong> Chinas erster Stealth-Jet, Canard-Design</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>KF-21 Boramae</h3>
+                    <div class="country">🇰🇷 Südkorea</div>
+                    <div class="nickname">"Fighting Hawk"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 1.8 (1.950 km/h)</div>
+                        <div><strong>Reichweite:</strong> 2.900 km</div>
+                        <div><strong>Dienstgipfelhöhe:</strong> 16.800 m</div>
+                        <div><strong>Erstflug:</strong> 2022</div>
+                        <div><strong>Hersteller:</strong> Korea Aerospace Industries</div>
+                        <div><strong>Triebwerk:</strong> 2× General Electric F414</div>
+                        <div><strong>Bewaffnung:</strong> Meteor, IRIS-T, SPEAR 3</div>
+                        <div><strong>Besonderheit:</strong> 4.5 Generation mit Stealth-Elementen</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Generation Sektion -->
+        <div id="gen4" class="section">
+            <div class="generation-header">
+                <h2>⚡ 4. und 4.5 Generation - Moderne Arbeitspferde</h2>
+                <p>Bewährte und hochmoderne Kampfjets, die weltweit im Einsatz sind</p>
+            </div>
+            <div class="jet-grid">
+                <!-- 4.5 Gen Jets -->
+                <div class="jet-card">
+                    <h3>Eurofighter Typhoon</h3>
+                    <div class="country">🇪🇺 Deutschland, UK, Italien, Spanien</div>
+                    <div class="nickname">"Europe's Guardian"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.0 (2.495 km/h)</div>
+                        <div><strong>Reichweite:</strong> 2.900 km</div>
+                        <div><strong>Dienstgipfelhöhe:</strong> 19.812 m</div>
+                        <div><strong>Erstflug:</strong> 1994</div>
+                        <div><strong>Hersteller:</strong> Eurofighter GmbH</div>
+                        <div><strong>Triebwerk:</strong> 2× Eurojet EJ200</div>
+                        <div><strong>Bewaffnung:</strong> Mauser BK-27 27mm, Meteor, IRIS-T</div>
+                        <div><strong>Besonderheit:</strong> Canard-Delta, hervorragende Manövrierbarkeit</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>Dassault Rafale</h3>
+                    <div class="country">🇫🇷 Frankreich</div>
+                    <div class="nickname">"Omnirole Fighter"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 1.8 (1.912 km/h)</div>
+                        <div><strong>Reichweite:</strong> 3.700 km</div>
+                        <div><strong>Erstflug:</strong> 1986</div>
+                        <div><strong>Bewaffnung:</strong> GIAT 30mm, Meteor, MICA, SCALP</div>
+                        <div><strong>Besonderheit:</strong> Nuklearwaffenfähig, trägergestützt</div>
+                    </div>
+                </div>
+                <!-- 4. Gen Jets -->
+                <div class="jet-card">
+                    <h3>F-16 Fighting Falcon</h3>
+                    <div class="country">🇺🇸 USA</div>
+                    <div class="nickname">"Viper"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Leichter Mehrzweckkämpfer</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.0 (2.120 km/h)</div>
+                        <div><strong>Reichweite:</strong> 4.220 km</div>
+                        <div><strong>Erstflug:</strong> 1974</div>
+                        <div><strong>Bewaffnung:</strong> M61A1 20mm, AIM-120, AIM-9</div>
+                        <div><strong>Besonderheit:</strong> Über 4.600 gebaut, weltweit im Einsatz</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>F-15 Eagle</h3>
+                    <div class="country">🇺🇸 USA</div>
+                    <div class="nickname">"King of the Skies"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Luftüberlegenheitsjäger</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.5 (2.655 km/h)</div>
+                        <div><strong>Reichweite:</strong> 4.630 km</div>
+                        <div><strong>Erstflug:</strong> 1972</div>
+                        <div><strong>Bewaffnung:</strong> M61A1 20mm, AIM-120, AIM-9</div>
+                        <div><strong>Besonderheit:</strong> 104:0 Luftkampfbilanz</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>Su-27 Flanker</h3>
+                    <div class="country">🇷🇺 Russland</div>
+                    <div class="nickname">"Air Superiority Legend"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Luftüberlegenheitsjäger</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.35 (2.500 km/h)</div>
+                        <div><strong>Reichweite:</strong> 3.530 km</div>
+                        <div><strong>Erstflug:</strong> 1977</div>
+                        <div><strong>Bewaffnung:</strong> GSh-301 30mm, R-27, R-73</div>
+                        <div><strong>Besonderheit:</strong> Cobra-Manöver möglich</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>MiG-29 Fulcrum</h3>
+                    <div class="country">🇷🇺 Russland</div>
+                    <div class="nickname">"Lightweight Legend"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Luftüberlegenheitsjäger</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.3 (2.445 km/h)</div>
+                        <div><strong>Reichweite:</strong> 1.430 km</div>
+                        <div><strong>Erstflug:</strong> 1977</div>
+                        <div><strong>Bewaffnung:</strong> GSh-301 30mm, R-27, R-73</div>
+                        <div><strong>Besonderheit:</strong> Ausgezeichnete Wendigkeit</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>F/A-18 Hornet</h3>
+                    <div class="country">🇺🇸 USA</div>
+                    <div class="nickname">"Workhorse"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Trägergestützter Mehrzweckkämpfer</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 1.8 (1.915 km/h)</div>
+                        <div><strong>Reichweite:</strong> 2.346 km</div>
+                        <div><strong>Erstflug:</strong> 1978</div>
+                        <div><strong>Bewaffnung:</strong> M61A1 20mm, AIM-120, AIM-9</div>
+                        <div><strong>Besonderheit:</strong> Blue Angels Showjet</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>Su-35 Flanker-E</h3>
+                    <div class="country">🇷🇺 Russland</div>
+                    <div class="nickname">"Super Flanker"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Luftüberlegenheitsjäger</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.25 (2.390 km/h)</div>
+                        <div><strong>Reichweite:</strong> 3.600 km</div>
+                        <div><strong>Erstflug:</strong> 2008</div>
+                        <div><strong>Bewaffnung:</strong> GSh-301 30mm, R-77, R-73</div>
+                        <div><strong>Besonderheit:</strong> Thrust Vectoring, 12 Hardpoints</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Klassiker Sektion -->
+        <div id="classic" class="section">
+            <div class="generation-header">
+                <h2>🏆 Klassiker - Legenden der Luftfahrtgeschichte</h2>
+                <p>Historische Jets, die die Luftfahrt revolutioniert und Geschichte geschrieben haben</p>
+            </div>
+            <div class="jet-grid">
+                <div class="jet-card">
+                    <h3>MiG-21 Fishbed</h3>
+                    <div class="country">🇷🇺 Sowjetunion</div>
+                    <div class="nickname">"Balalaika"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Abfangjäger</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.05 (2.175 km/h)</div>
+                        <div><strong>Reichweite:</strong> 1.580 km</div>
+                        <div><strong>Erstflug:</strong> 1955</div>
+                        <div><strong>Bewaffnung:</strong> GSh-23 23mm, R-3S, R-60</div>
+                        <div><strong>Besonderheit:</strong> Über 11.000 gebaut, meistgebauter Überschall-Jet</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>F-4 Phantom II</h3>
+                    <div class="country">🇺🇸 USA</div>
+                    <div class="nickname">"Double Ugly"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Mehrzweckkampfflugzeug</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.23 (2.370 km/h)</div>
+                        <div><strong>Reichweite:</strong> 2.817 km</div>
+                        <div><strong>Erstflug:</strong> 1958</div>
+                        <div><strong>Bewaffnung:</strong> M61A1 20mm, AIM-7, AIM-9</div>
+                        <div><strong>Besonderheit:</strong> 5.195 gebaut, Vietnam-Legende</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>F-14 Tomcat</h3>
+                    <div class="country">🇺🇸 USA</div>
+                    <div class="nickname">"Top Gun Star"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Trägergestützter Abfangjäger</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.34 (2.485 km/h)</div>
+                        <div><strong>Reichweite:</strong> 2.960 km</div>
+                        <div><strong>Erstflug:</strong> 1970</div>
+                        <div><strong>Bewaffnung:</strong> M61A1 20mm, AIM-54 Phoenix</div>
+                        <div><strong>Besonderheit:</strong> Variable Schwenkflügel, Filmstar</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>MiG-25 Foxbat</h3>
+                    <div class="country">🇷🇺 Sowjetunion</div>
+                    <div class="nickname">"Speed King"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Hochgeschwindigkeits-Abfangjäger</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 3.2 (3.470 km/h)</div>
+                        <div><strong>Reichweite:</strong> 1.730 km</div>
+                        <div><strong>Erstflug:</strong> 1964</div>
+                        <div><strong>Bewaffnung:</strong> R-40, R-60 Raketen</div>
+                        <div><strong>Besonderheit:</strong> Mach 3 Fähigkeit, Titan-Konstruktion</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>SR-71 Blackbird</h3>
+                    <div class="country">🇺🇸 USA</div>
+                    <div class="nickname">"Habu"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Strategischer Aufklärer</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 3.3+ (3.540+ km/h)</div>
+                        <div><strong>Reichweite:</strong> 5.400 km</div>
+                        <div><strong>Erstflug:</strong> 1964</div>
+                        <div><strong>Bewaffnung:</strong> Keine (Aufklärer)</div>
+                        <div><strong>Besonderheit:</strong> Schnellstes Jet-Flugzeug, nie abgeschossen</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>F-104 Starfighter</h3>
+                    <div class="country">🇺🇸 USA</div>
+                    <div class="nickname">"Missile with a Man"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Abfangjäger</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> Mach 2.0 (2.137 km/h)</div>
+                        <div><strong>Reichweite:</strong> 2.623 km</div>
+                        <div><strong>Erstflug:</strong> 1954</div>
+                        <div><strong>Bewaffnung:</strong> M61A1 20mm, AIM-9</div>
+                        <div><strong>Besonderheit:</strong> Rekord-Steigrate, kontroverse Geschichte</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>A-10 Thunderbolt II</h3>
+                    <div class="country">🇺🇸 USA</div>
+                    <div class="nickname">"Warthog"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Erdkampfflugzeug</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> 706 km/h</div>
+                        <div><strong>Reichweite:</strong> 1.287 km</div>
+                        <div><strong>Erstflug:</strong> 1972</div>
+                        <div><strong>Bewaffnung:</strong> GAU-8/A Avenger 30mm</div>
+                        <div><strong>Besonderheit:</strong> Größte Bordkanone, gepanzert</div>
+                    </div>
+                </div>
+                <div class="jet-card">
+                    <h3>F-86 Sabre</h3>
+                    <div class="country">🇺🇸 USA</div>
+                    <div class="nickname">"Korea War Hero"</div>
+                    <div class="jet-specs">
+                        <div><strong>Typ:</strong> Jagdflugzeug</div>
+                        <div><strong>Höchstgeschwindigkeit:</strong> 1.106 km/h</div>
+                        <div><strong>Reichweite:</strong> 1.525 km</div>
+                        <div><strong>Erstflug:</strong> 1947</div>
+                        <div><strong>Bewaffnung:</strong> 6× .50 cal M3</div>
+                        <div><strong>Besonderheit:</strong> 10:1 gegen MiG-15 in Korea</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Sektion -->
+        <div id="chat" class="section">
+            <div class="chat-section">
+                <div class="chat-header">
+                    <h2>🤖 KI-Assistent für Kampfjet-Fragen</h2>
+                    <p>Stelle beliebige Fragen über Kampfjets, ihre Technologie, Geschichte, Vergleiche und mehr!</p>
+                </div>
+                <div class="chat-box" id="chatBox">
+                    <div class="message ai-message">
+                        <div class="message-header">KI-Assistent</div>
+                        <div>Hallo! Ich bin dein Experte für Kampfjets. Ich kann dir helfen bei:
+                        <br>• Vergleichen von verschiedenen Jets
+                        <br>• Erklärung von Technologien (Stealth, Supercruise, etc.)
+                        <br>• Geschichte und Einsätze
+                        <br>• Technische Details und Spezifikationen
+                        <br>• Bewaffnung und Waffensysteme
+                        <br><br>Was möchtest du wissen?</div>
+                    </div>
+                </div>
+                <div class="input-area">
+                    <input type="text" id="questionInput" placeholder="Z.B. 'Was ist der Unterschied zwischen F-22 und F-35?' oder 'Wie funktioniert Stealth-Technologie?'" onkeypress="handleKeyPress(event)">
+                    <button onclick="askQuestion()" id="sendBtn">Senden</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const questionInput = document.getElementById('questionInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        function showSection(sectionId) {
+            // Alle Sektionen ausblenden
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Gewählte Sektion anzeigen
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Tab-Buttons aktualisieren
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Nach oben scrollen
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                askQuestion();
+            }
+        }
+
+        async function askQuestion() {
+            const question = questionInput.value.trim();
+            if (!question) return;
+
+            addMessage(question, 'user');
+            questionInput.value = '';
+            sendBtn.disabled = true;
+
+            const loadingId = addMessage('Denke nach...', 'ai', true);
+
+            try {
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 1000,
+                        messages: [{
+                            role: 'user',
+                            content: `Du bist ein hochspezialisierter Experte für militärische Luftfahrt und Kampfflugzeuge. Beantworte die folgende Frage sachlich, detailliert und informativ auf Deutsch. Nutze dein Wissen über Aerodynamik, Waffensysteme, Triebwerkstechnologie, Stealth, Radar, Taktiken und Geschichte.
+
+Frage: ${question}
+
+Gib eine klare, gut strukturierte Antwort mit konkreten technischen Details wo relevant.`
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                removeMessage(loadingId);
+
+                const aiResponse = data.content
+                    .filter(item => item.type === 'text')
+                    .map(item => item.text)
+                    .join('\n');
+
+                addMessage(aiResponse || 'Entschuldigung, ich konnte keine Antwort generieren.', 'ai');
+
+            } catch (error) {
+                removeMessage(loadingId);
+                addMessage('Fehler: Konnte keine Verbindung zur KI herstellen. Bitte versuche es erneut.', 'ai');
+                console.error('API Error:', error);
+            }
+
+            sendBtn.disabled = false;
+        }
+
+        function addMessage(text, type, isLoading = false) {
+            const messageDiv = document.createElement('div');
+            const messageId = 'msg-' + Date.now();
+            messageDiv.id = messageId;
+            messageDiv.className = `message ${type}-message`;
+            
+            const header = type === 'user' ? 'Du' : 'KI-Assistent';
+            const content = isLoading ? `<div class="loading">${text}</div>` : text;
+            
+            messageDiv.innerHTML = `
+                <div class="message-header">${header}</div>
+                <div>${content}</div>
+            `;
+            
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            return messageId;
+        }
+
+        function removeMessage(messageId) {
+            const message = document.getElementById(messageId);
+            if (message) {
+                message.remove();
+            }
+        }
+    </script>
+</body>
+</html>
